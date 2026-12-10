@@ -11,8 +11,8 @@ A responsive, accessible portfolio built with React, TypeScript and Redux Toolki
 
 | Area             | Tools                                                                    |
 | ---------------- | ------------------------------------------------------------------------ |
-| Framework        | React [REACT VERSION], TypeScript                                        |
-| Build tool       | Vite [VITE VERSION] with `@vitejs/plugin-react-swc` [SWC PLUGIN VERSION] |
+| Framework        | React 19.3.1, TypeScript                                        |
+| Build tool       | Vite 8.4.2 with `@vitejs/plugin-react-swc` [SWC PLUGIN VERSION] |
 | State management | Redux Toolkit 2.16.0, React Redux 9.3.1                                  |
 | Routing          | React Router 7.18.7 (`react-router-dom`)                                 |
 | UI               | Material UI 9.6.0, Emotion                                               |
@@ -35,10 +35,11 @@ npm run preview      # preview the production build
 
 Recorded with `npm ls react react-dom vite @vitejs/plugin-react-swc`:
 
-- React: [VERSION]
-- React DOM: [VERSION]
-- Vite: [VERSION]
-- @vitejs/plugin-react-swc: [VERSION]
+- React: [19.3.1]
+- React DOM: [19.3.1]
+- Vite: [`8.4.2]
+- @vitejs/plugin-react-swc: [4.3.3]
+- TypeScript: 6.0.3
 - Node: 22.21.0
 
 ### React Compiler is disabled
