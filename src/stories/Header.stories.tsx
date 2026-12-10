@@ -1,8 +1,8 @@
-import preview from '../../.storybook/preview';
+import preview from '../../.storybook/preview'
 
-import { fn } from 'storybook/test';
+import { fn } from 'storybook/test'
 
-import { Header } from './Header';
+import { Header } from './Header'
 
 const meta = preview.meta({
   title: 'Example/Header',
@@ -18,7 +18,7 @@ const meta = preview.meta({
     onLogout: fn(),
     onCreateAccount: fn(),
   },
-});
+})
 
 export const LoggedIn = meta.story({
   args: {
@@ -26,6 +26,6 @@ export const LoggedIn = meta.story({
       name: 'Jane Doe',
     },
   },
-});
+})
 
-export const LoggedOut = meta.story();
+export const LoggedOut = meta.story()

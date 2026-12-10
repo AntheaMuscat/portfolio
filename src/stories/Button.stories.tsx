@@ -1,8 +1,8 @@
-import preview from '../../.storybook/preview';
+import preview from '../../.storybook/preview'
 
-import { fn } from 'storybook/test';
+import { fn } from 'storybook/test'
 
-import { Button } from './Button';
+import { Button } from './Button'
 
 // More on how to set up stories at: https://storybook.js.org/docs/writing-stories#default-export
 const meta = preview.meta({
@@ -20,7 +20,7 @@ const meta = preview.meta({
   },
   // Use `fn` to spy on the onClick arg, which will appear in the actions panel once invoked: https://storybook.js.org/docs/essentials/actions#story-args
   args: { onClick: fn() },
-});
+})
 
 // More on writing stories with args: https://storybook.js.org/docs/writing-stories/args
 export const Primary = meta.story({
@@ -28,24 +28,24 @@ export const Primary = meta.story({
     primary: true,
     label: 'Button',
   },
-});
+})
 
 export const Secondary = meta.story({
   args: {
     label: 'Button',
   },
-});
+})
 
 export const Large = meta.story({
   args: {
     size: 'large',
     label: 'Button',
   },
-});
+})
 
 export const Small = meta.story({
   args: {
     size: 'small',
     label: 'Button',
   },
-});
+})

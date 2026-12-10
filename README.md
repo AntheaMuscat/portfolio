@@ -9,15 +9,15 @@ A responsive, accessible portfolio built with React, TypeScript and Redux Toolki
 
 ## Tech stack
 
-| Area | Tools |
-| --- | --- |
-| Framework | React [REACT VERSION], TypeScript |
-| Build tool | Vite [VITE VERSION] with `@vitejs/plugin-react-swc` [SWC PLUGIN VERSION] |
-| State management | Redux Toolkit 2.16.0, React Redux 9.3.1 |
-| Routing | React Router 7.18.7 (`react-router-dom`) |
-| UI | Material UI 9.6.0, Emotion |
-| Testing | Vitest 5.1.2, React Testing Library 16.3.3, jest-dom |
-| Component docs | Storybook 11.0.4 (docs, a11y and Vitest addons) |
+| Area             | Tools                                                                    |
+| ---------------- | ------------------------------------------------------------------------ |
+| Framework        | React [REACT VERSION], TypeScript                                        |
+| Build tool       | Vite [VITE VERSION] with `@vitejs/plugin-react-swc` [SWC PLUGIN VERSION] |
+| State management | Redux Toolkit 2.16.0, React Redux 9.3.1                                  |
+| Routing          | React Router 7.18.7 (`react-router-dom`)                                 |
+| UI               | Material UI 9.6.0, Emotion                                               |
+| Testing          | Vitest 5.1.2, React Testing Library 16.3.3, jest-dom                     |
+| Component docs   | Storybook 11.0.4 (docs, a11y and Vitest addons)                          |
 
 ## Getting started
 
