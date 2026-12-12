@@ -12,8 +12,12 @@ import {
   setCategoryFilter,
   setSortBy,
 } from '../features/projects/projectsSlice'
+import { usePageTitle } from '../hooks/usePageTitle'
+
+
 
 function ProjectsPage() {
+  usePageTitle('Projects')
   const dispatch = useAppDispatch()
   const projects = useAppSelector(selectAllProjects)
   const status = useAppSelector(selectProjectsStatus)

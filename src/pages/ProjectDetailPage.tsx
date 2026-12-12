@@ -2,12 +2,16 @@ import { Link as RouterLink, useParams } from 'react-router-dom'
 import { Button, Typography } from '@mui/material'
 import { useAppSelector } from '../app/hooks'
 import PageLoader from '../components/PageLoader'
+import { usePageTitle } from '../hooks/usePageTitle'
 import { selectProjectById, selectProjectsStatus } from '../features/projects/projectsSlice'
+
+
 
 function ProjectDetailPage() {
   const { projectId = '' } = useParams<{ projectId: string }>()
   const status = useAppSelector(selectProjectsStatus)
   const project = useAppSelector((state) => selectProjectById(state, projectId))
+  usePageTitle(project?.title ?? 'Project')
 
   if (status === 'idle' || status === 'loading') return <PageLoader />
 
