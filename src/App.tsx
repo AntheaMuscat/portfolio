@@ -1,7 +1,8 @@
-import { Container, CssBaseline, ThemeProvider, Typography } from '@mui/material'
+import { CssBaseline, ThemeProvider } from '@mui/material'
+import { RouterProvider } from 'react-router-dom'
 import { useAppSelector } from './app/hooks'
+import { router } from './app/Router'
 import { selectThemeMode } from './features/theme/uiSlice'
-import ThemeToggle from './features/theme/ThemeToggle'
 import { createAppTheme } from './styles/theme'
 
 function App() {
@@ -10,10 +11,7 @@ function App() {
   return (
     <ThemeProvider theme={createAppTheme(mode)}>
       <CssBaseline />
-      <Container component="main">
-        <Typography variant="h1">Portfolio</Typography>
-        <ThemeToggle />
-      </Container>
+      <RouterProvider router={router} />
     </ThemeProvider>
   )
 }

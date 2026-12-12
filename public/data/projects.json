@@ -1,0 +1,51 @@
+[
+  {
+    "id": "smart-wardrobe",
+    "title": "Smart Wardrobe",
+    "summary": "[A smart wardrobe system that detects clothing items and helps plan outfits]",
+    "category": "web",
+    "tech": ["React", "React Router", "Chart.js", "Python"],
+    "year": 2025,
+    "featured": true,
+    "repoUrl": "[GitHub link to SmartWardrobe-frontend]"
+  },
+  {
+    "id": "sugar-and-swirl",
+    "title": "Sugar & Swirl Bakery",
+    "summary": "[A bakery storefront with product search, category filters, sorting and a basket]",
+    "category": "web",
+    "tech": ["Next.js", "TypeScript", "Tailwind CSS"],
+    "year": 2025,
+    "featured": true,
+    "repoUrl": "https://github.com/AntheaMuscat/section3"
+  },
+  {
+    "id": "expense-tracker",
+    "title": "Expense Tracker",
+    "summary": "[A mobile app for tracking and categorising expenses]",
+    "category": "mobile",
+    "tech": ["Ionic React", "TypeScript", "Capacitor"],
+    "year": 2025,
+    "featured": false,
+    "repoUrl": "[GitHub link]"
+  },
+  {
+    "id": "novawatch",
+    "title": "NovaWatch",
+    "summary": "[One-sentence summary of NovaWatch]",
+    "category": "web",
+    "tech": ["Vue 3", "Vue Router", "Firebase"],
+    "year": 2025,
+    "featured": false,
+    "repoUrl": "[GitHub link]"
+  },
+  {
+    "id": "lost-in-the-woods",
+    "title": "Lost in the Woods",
+    "summary": "[A themed promotional website for Lost in the Woods]",
+    "category": "web",
+    "tech": ["[tech used]"],
+    "year": 2025,
+    "featured": false
+  }
+]
