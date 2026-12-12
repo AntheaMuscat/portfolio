@@ -4,8 +4,10 @@ import type { RootState } from '../../app/store'
 import { sendContactMessage } from './contactApi'
 import type { ContactFormValues } from './validation'
 
+export type ContactStatus = 'idle' | 'submitting' | 'succeeded' | 'failed'
+
 interface ContactState {
-  status: 'idle' | 'submitting' | 'succeeded' | 'failed'
+  status: ContactStatus
   error: string | null
 }
 

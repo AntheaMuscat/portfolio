@@ -1,7 +1,7 @@
 import { Link as RouterLink } from 'react-router-dom'
 import { Box, Button, Typography } from '@mui/material'
 
-function RouterError() {
+function RouteError() {
   return (
     <Box role="alert" sx={{ p: 4, textAlign: 'center' }}>
       <Typography variant="h4" component="h1" gutterBottom>
@@ -20,4 +20,4 @@ function RouterError() {
   )
 }
 
-export default RouterError
+export default RouteError

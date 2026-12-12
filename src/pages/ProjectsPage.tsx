@@ -1,8 +1,8 @@
 import { Alert, Button, Grid, Typography } from '@mui/material'
 import { useAppDispatch, useAppSelector } from '../app/hooks'
 import PageLoader from '../components/PageLoader'
-import ProjectCard from '../features/projects/projectCard'
-import ProjectFilters from '../features/projects/projectFilter'
+import ProjectCard from '../features/projects/ProjectCard'
+import ProjectFilters from '../features/projects/ProjectFilters'
 import {
   fetchProjects,
   selectAllProjects,

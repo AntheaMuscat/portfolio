@@ -1,7 +1,7 @@
 import { lazy } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import Layout from '../components/Layout'
-import RouteError from '../components/RouterError'
+import RouteError from '../components/RouteError'
 import HomePage from '../pages/HomePage'
 
 const AboutPage = lazy(() => import('../pages/AboutPage'))

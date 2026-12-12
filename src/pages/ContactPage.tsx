@@ -1,5 +1,5 @@
 import { Typography } from '@mui/material'
-import ContactForm from '../features/contact/contactForm'
+import ContactForm from '../features/contact/ContactForm'
 import { usePageTitle } from '../hooks/usePageTitle'
 
 
