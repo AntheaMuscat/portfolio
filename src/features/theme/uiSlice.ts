@@ -2,11 +2,10 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit'
 import type { RootState } from '../../app/store'
 
 export type ThemeMode = 'light' | 'dark'
-export type SplitView = 'code' | 'half' | 'craft'
 
 interface UiState {
-  mode: ThemeMode
-  splitView: SplitView
+  mode: ThemeMode // which side is active: light = Craft, dark = Code
+  split: number // how much of the screen the Code side covers, 0 to 100
 }
 
 export const THEME_STORAGE_KEY = 'theme-mode'
@@ -19,26 +18,33 @@ function getInitialMode(): ThemeMode {
 
 const initialState: UiState = {
   mode: getInitialMode(),
-  splitView: 'half',
+  split: 50,
 }
 
 const uiSlice = createSlice({
   name: 'ui',
   initialState,
   reducers: {
+    // The theme toggle: switch side and show it full screen
     toggleTheme(state) {
       state.mode = state.mode === 'light' ? 'dark' : 'light'
+      state.split = state.mode === 'dark' ? 100 : 0
     },
+    // Make one side active without moving the divider
     setTheme(state, action: PayloadAction<ThemeMode>) {
       state.mode = action.payload
     },
-    setSplitView(state, action: PayloadAction<SplitView>) {
-      state.splitView = action.payload
+    // Move the divider; whichever side covers more becomes active
+    setSplit(state, action: PayloadAction<number>) {
+      const value = Math.round(Math.max(0, Math.min(100, action.payload)))
+      state.split = value
+      if (value > 50) state.mode = 'dark'
+      if (value < 50) state.mode = 'light'
     },
   },
 })
 
-export const { toggleTheme, setTheme, setSplitView } = uiSlice.actions
+export const { toggleTheme, setTheme, setSplit } = uiSlice.actions
 export const selectThemeMode = (state: RootState) => state.ui.mode
-export const selectSplitView = (state: RootState) => state.ui.splitView
+export const selectSplit = (state: RootState) => state.ui.split
 export default uiSlice.reducer

@@ -1,11 +1,22 @@
-import { Typography } from '@mui/material'
+import ContactCta from '../features/home/ContactCta'
+import FirstGlobalFeature from '../features/home/FirstGlobalFeature'
+import HomeHero from '../features/home/HomeHero'
+import Marquee from '../features/home/Marquee'
+import RecentMakes from '../features/home/RecentMakes'
 import { usePageTitle } from '../hooks/usePageTitle'
-
-
 
 function HomePage() {
   usePageTitle('Home')
-  return <Typography variant="h3" component="h1">Home</Typography>
+
+  return (
+    <>
+      <HomeHero />
+      <Marquee />
+      <FirstGlobalFeature />
+      <RecentMakes />
+      <ContactCta />
+    </>
+  )
 }
 
 export default HomePage
