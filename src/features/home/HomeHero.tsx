@@ -95,7 +95,7 @@ function HomeHero() {
         </Box>
       ) : (
         <Typography sx={{ ...rise(0.25), maxWidth: 520, fontSize: 19, lineHeight: 1.6 }} color="text.secondary">
-          Creative Computing graduate building accessible, well-tested web applications with React and
+          Creative Computing student building accessible, well-tested web applications with React and
           TypeScript. I bring a designer’s eye to engineering, from sketches and prototypes through to
           production code.
         </Typography>
