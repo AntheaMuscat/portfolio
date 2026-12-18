@@ -8,6 +8,9 @@ export interface Project {
   tech: string[]
   year: number
   featured: boolean
+  description: string
+  cover: string
+  coverAlt: string
   repoUrl?: string
   demoUrl?: string
 }

@@ -2,50 +2,71 @@
   {
     "id": "smart-wardrobe",
     "title": "Smart Wardrobe",
-    "summary": "[A smart wardrobe system that detects clothing items and helps plan outfits]",
+    "summary": "An IoT wardrobe assistant that catalogues clothes and suggests outfits for the weather.",
+    "description": "A Raspberry Pi camera photographs each item and adds it to a digital wardrobe, while sensors log temperature, humidity and motion. The React app suggests outfits based on Malta's live weather and the user's style, plans them on a calendar synced to Google Calendar, and includes an outfit chatbot and wear analytics. A demo mode simulates the Pi so the site works without the hardware.",
     "category": "web",
-    "tech": ["React", "React Router", "Chart.js", "Python"],
+    "tech": ["React", "React Router", "Bootstrap", "Chart.js", "Framer Motion", "Python", "Raspberry Pi"],
     "year": 2025,
     "featured": true,
-    "repoUrl": "[GitHub link to SmartWardrobe-frontend]"
+    "cover": "/images/projects/smart-wardrobe.webp",
+    "coverAlt": "Smart Wardrobe's wardrobe page, showing clothing items grouped into tops, bottoms and shoes",
+    "repoUrl": "https://github.com/AntheaMuscat/SmartWardrobe-frontend",
+    "demoUrl": "https://smart-wardrobe-frontend.vercel.app"
   },
   {
     "id": "sugar-and-swirl",
     "title": "Sugar & Swirl Bakery",
-    "summary": "[A bakery storefront with product search, category filters, sorting and a basket]",
+    "summary": "A three-page bakery storefront with search, filters, sorting and a basket.",
+    "description": "A bakery website with a home page, an interactive menu and a visit page. The menu filters treats by category, search term, stock and price, sorts by price or rating, and adds items to a basket drawer with quantity controls. A Playwright end-to-end test covers the three-page journey.",
     "category": "web",
-    "tech": ["Next.js", "TypeScript", "Tailwind CSS"],
-    "year": 2025,
+    "tech": ["Next.js", "TypeScript", "Tailwind CSS", "Playwright"],
+    "year": 2026,
     "featured": true,
-    "repoUrl": "https://github.com/AntheaMuscat/section3"
+    "cover": "/images/projects/sugar-and-swirl.webp",
+    "coverAlt": "Sugar & Swirl Bakery home page with a pastel hero and a photo of a bakery window",
+    "repoUrl": "https://github.com/AntheaMuscat/section3",
+    "demoUrl": "https://antheamuscat.github.io/section3/"
   },
   {
     "id": "expense-tracker",
     "title": "Expense Tracker",
-    "summary": "[A mobile app for tracking and categorising expenses]",
+    "summary": "A cross-platform mobile app for logging expenses and tracking monthly spending.",
+    "description": "An Ionic React app, packaged for Android with Capacitor. Users add expenses with an amount and see their total and monthly spending update instantly. Entries are saved on the device, can be swiped away to delete, and a preferences tab personalises the app's name and colour theme.",
     "category": "mobile",
-    "tech": ["Ionic React", "TypeScript", "Capacitor"],
-    "year": 2025,
+    "tech": ["Ionic React", "TypeScript", "Capacitor", "Vitest", "Cypress"],
+    "year": 2024,
     "featured": false,
-    "repoUrl": "[GitHub link]"
+    "cover": "/images/projects/expense-tracker.webp",
+    "coverAlt": "Expense Tracker on a phone, showing a total of 111.89 euros and a list of five expenses",
+    "repoUrl": "https://github.com/AntheaMuscat/ExpenseTracker",
+    "demoUrl": "https://antheamuscat.github.io/ExpenseTracker/"
   },
   {
     "id": "novawatch",
     "title": "NovaWatch",
-    "summary": "[One-sentence summary of NovaWatch]",
+    "summary": "A film and TV discovery app with accounts, a personal watch list and an admin catalogue.",
+    "description": "Users browse films and TV shows, open any title for its details, and save titles to their own watch list after signing up. Admins can add, edit and delete titles in the catalogue. Built with Vue 3, Pinia and Firebase Authentication and Firestore, with form validation, loading shimmers and page transitions.",
     "category": "web",
-    "tech": ["Vue 3", "Vue Router", "Firebase"],
-    "year": 2025,
+    "tech": ["Vue 3", "Vue Router", "Pinia", "Firebase", "Tailwind CSS"],
+    "year": 2026,
     "featured": true,
-    "repoUrl": "[GitHub link]"
+    "cover": "/images/projects/novawatch.webp",
+    "coverAlt": "NovaWatch home page with the headline 'Keep track of every movie and show in one slick dashboard'",
+    "repoUrl": "https://github.com/AntheaMuscat/NovaWatch",
+    "demoUrl": "https://client-side-scripting-f0ca7.web.app"
   },
   {
     "id": "lost-in-the-woods",
     "title": "Lost in the Woods",
-    "summary": "[A themed promotional website for Lost in the Woods]",
+    "summary": "A cinematic promotional site for a fictional mystery survival game.",
+    "description": "A single-page promotional website for an original game concept, covering the story, characters, features, world map, gallery and a wishlist sign-up with a release countdown. It uses a dark, atmospheric visual style with original concept art, an interactive torchlight hero and a day-to-night world toggle.",
     "category": "web",
-    "tech": ["[tech used]"],
-    "year": 2025,
-    "featured": false
+    "tech": ["React", "TypeScript", "Tailwind CSS", "Vite"],
+    "year": 2026,
+    "featured": false,
+    "cover": "/images/projects/lost-in-the-woods.webp",
+    "coverAlt": "Lost in the Woods hero image of an explorer with a torch beside a misty forest lake",
+    "repoUrl": "https://github.com/AntheaMuscat/lost-in-the-woods",
+    "demoUrl": "https://antheamuscat.github.io/lost-in-the-woods/"
   }
 ]

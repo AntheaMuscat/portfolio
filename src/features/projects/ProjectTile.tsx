@@ -31,16 +31,20 @@ function ProjectTile({ project }: { project: Project }) {
           {'\n'}
           <Prop name="id" value={project.id} />
           <Prop name="to" value={path} />
-          <Prop name="year" value={String(project.year)} />
+          <Prop name="cover" value={project.cover.split('/').pop() ?? ''} />
           /&gt;
         </CodeBlock>
       ) : (
         <Box
-          aria-hidden="true"
-          sx={{ height: 300, bgcolor: 'background.paper', display: 'grid', placeItems: 'center', color: 'text.secondary', fontSize: 13 }}
-        >
-          [ {project.title} cover ]
-        </Box>
+          component="img"
+          src={project.cover}
+          alt=""
+          width={1200}
+          height={900}
+          loading="lazy"
+          decoding="async"
+          sx={{ display: 'block', width: '100%', height: 300, objectFit: 'cover', objectPosition: 'top' }}
+        />
       )}
       <Typography
         component="h3"
