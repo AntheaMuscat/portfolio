@@ -9,6 +9,7 @@ interface ProjectsState {
   items: Project[]
   status: 'idle' | 'loading' | 'succeeded' | 'failed'
   error: string | null
+  selectedId: string | null // the project open on the detail page
   filters: {
     category: ProjectCategory | 'all'
     sortBy: SortOption
@@ -19,6 +20,7 @@ const initialState: ProjectsState = {
   items: [],
   status: 'idle',
   error: null,
+  selectedId: null,
   filters: { category: 'all', sortBy: 'newest' },
 }
 
@@ -49,6 +51,10 @@ const projectsSlice = createSlice({
     setSortBy(state, action: PayloadAction<SortOption>) {
       state.filters.sortBy = action.payload
     },
+    // Set from the /projects/:projectId route; null when leaving the detail page
+    projectSelected(state, action: PayloadAction<string | null>) {
+      state.selectedId = action.payload
+    },
   },
   extraReducers: (builder) => {
     builder
@@ -67,12 +73,14 @@ const projectsSlice = createSlice({
   },
 })
 
-export const { setCategoryFilter, setSortBy } = projectsSlice.actions
+export const { setCategoryFilter, setSortBy, projectSelected } = projectsSlice.actions
 
 export const selectAllProjects = (state: RootState) => state.projects.items
 export const selectProjectsStatus = (state: RootState) => state.projects.status
 export const selectProjectsError = (state: RootState) => state.projects.error
 export const selectProjectFilters = (state: RootState) => state.projects.filters
+export const selectSelectedProject = (state: RootState) =>
+  state.projects.items.find((project) => project.id === state.projects.selectedId)
 export const selectProjectById = (state: RootState, id: string) =>
   state.projects.items.find((project) => project.id === id)
 

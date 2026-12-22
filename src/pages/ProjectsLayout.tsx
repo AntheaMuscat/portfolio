@@ -1,27 +1,19 @@
+import { useEffect } from 'react'
 import { Outlet } from 'react-router-dom'
-import { Typography } from '@mui/material'
-   import { useEffect } from 'react'
 import { useAppDispatch } from '../app/hooks'
 import { fetchProjects } from '../features/projects/projectsSlice'
 
-
-
-
+// Parent route for /projects and /projects/:projectId.
+// It loads the project data once, then renders whichever child page matches the URL.
+// Each child page has its own <h1>, so this layout adds no heading of its own.
 function ProjectsLayout() {
+  const dispatch = useAppDispatch()
 
-const dispatch = useAppDispatch()
+  useEffect(() => {
+    void dispatch(fetchProjects())
+  }, [dispatch])
 
-useEffect(() => {
-  void dispatch(fetchProjects())
-}, [dispatch])
-  return (
-    <section aria-labelledby="projects-heading">
-      <Typography id="projects-heading" variant="h3" component="h1">
-        Projects
-      </Typography>
-      <Outlet />
-    </section>
-  )
+  return <Outlet />
 }
 
 export default ProjectsLayout

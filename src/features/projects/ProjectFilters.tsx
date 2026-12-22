@@ -55,7 +55,7 @@ function ProjectFilters({ category, sortBy, onCategoryChange, onSortChange }: Pr
           labelId={sortLabelId}
           label="Sort by"
           value={sortBy}
-          onChange={(event: SelectChangeEvent<SortOption>) => onSortChange(event.target.value as SortOption)}
+          onChange={(event: SelectChangeEvent<SortOption>) => onSortChange(event.target.value)}
         >
           <MenuItem value="newest">Newest first</MenuItem>
           <MenuItem value="oldest">Oldest first</MenuItem>

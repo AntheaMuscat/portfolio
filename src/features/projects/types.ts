@@ -20,5 +20,5 @@ export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
   mobile: 'Mobile',
   '3d': '3D',
   ai: 'AI',
-  ux: 'UX',
+  ux: 'UI/UX',
 }

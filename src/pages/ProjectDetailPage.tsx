@@ -1,28 +1,46 @@
+import { useEffect } from 'react'
 import { Link as RouterLink, useParams } from 'react-router-dom'
 import { Box, Button, Chip, Stack, Typography } from '@mui/material'
-import { useAppSelector } from '../app/hooks'
+import { useAppDispatch, useAppSelector } from '../app/hooks'
 import ArrowLink from '../components/ArrowLink'
 import CodeBlock from '../components/CodeBlock'
 import PageHeader from '../components/PageHeader'
 import PageLoader from '../components/PageLoader'
 import { Prop, Token } from '../components/Syntax'
-import { selectAllProjects, selectProjectsStatus } from '../features/projects/projectsSlice'
+import {
+  projectSelected,
+  selectAllProjects,
+  selectProjectsStatus,
+  selectSelectedProject,
+} from '../features/projects/projectsSlice'
 import { CATEGORY_LABELS } from '../features/projects/types'
 import { useIsCodeView } from '../hooks/useIsCodeView'
 import { usePageTitle } from '../hooks/usePageTitle'
 import { syntax } from '../styles/syntax'
 import { fonts } from '../styles/theme'
+import { visuallyHidden } from '../styles/visuallyHidden'
 
 function ProjectDetailPage() {
   const { projectId = '' } = useParams<{ projectId: string }>()
   const isCode = useIsCodeView()
+  const dispatch = useAppDispatch()
   const status = useAppSelector(selectProjectsStatus)
   const projects = useAppSelector(selectAllProjects)
+  const project = useAppSelector(selectSelectedProject)
+  const selectedId = useAppSelector((state) => state.projects.selectedId)
   const index = projects.findIndex((item) => item.id === projectId)
-  const project = projects[index]
+
+  // Keep the selected project in Redux in step with the URL, and clear it when the page closes
+  useEffect(() => {
+    dispatch(projectSelected(projectId))
+    return () => {
+      dispatch(projectSelected(null))
+    }
+  }, [dispatch, projectId])
   usePageTitle(project?.title ?? 'Project')
 
-  if (status === 'idle' || status === 'loading') return <PageLoader />
+  // Show the loader until the projects have arrived and the selection has caught up with the URL
+  if (status === 'idle' || status === 'loading' || selectedId !== projectId) return <PageLoader />
 
   if (!project) {
     return (
@@ -210,15 +228,5 @@ function ProjectDetailPage() {
     </article>
   )
 }
-
-// Hidden on screen but still read by screen readers
-const visuallyHidden = {
-  position: 'absolute',
-  width: 1,
-  height: 1,
-  overflow: 'hidden',
-  clip: 'rect(0 0 0 0)',
-  whiteSpace: 'nowrap',
-} as const
 
 export default ProjectDetailPage

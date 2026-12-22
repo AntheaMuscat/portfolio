@@ -5,7 +5,15 @@
     "summary": "An IoT wardrobe assistant that catalogues clothes and suggests outfits for the weather.",
     "description": "A Raspberry Pi camera photographs each item and adds it to a digital wardrobe, while sensors log temperature, humidity and motion. The React app suggests outfits based on Malta's live weather and the user's style, plans them on a calendar synced to Google Calendar, and includes an outfit chatbot and wear analytics. A demo mode simulates the Pi so the site works without the hardware.",
     "category": "web",
-    "tech": ["React", "React Router", "Bootstrap", "Chart.js", "Framer Motion", "Python", "Raspberry Pi"],
+    "tech": [
+      "React",
+      "React Router",
+      "Bootstrap",
+      "Chart.js",
+      "Framer Motion",
+      "Python",
+      "Raspberry Pi"
+    ],
     "year": 2025,
     "featured": true,
     "cover": "/images/projects/smart-wardrobe.webp",
@@ -19,7 +27,12 @@
     "summary": "A three-page bakery storefront with search, filters, sorting and a basket.",
     "description": "A bakery website with a home page, an interactive menu and a visit page. The menu filters treats by category, search term, stock and price, sorts by price or rating, and adds items to a basket drawer with quantity controls. A Playwright end-to-end test covers the three-page journey.",
     "category": "web",
-    "tech": ["Next.js", "TypeScript", "Tailwind CSS", "Playwright"],
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Playwright"
+    ],
     "year": 2026,
     "featured": true,
     "cover": "/images/projects/sugar-and-swirl.webp",
@@ -33,7 +46,13 @@
     "summary": "A cross-platform mobile app for logging expenses and tracking monthly spending.",
     "description": "An Ionic React app, packaged for Android with Capacitor. Users add expenses with an amount and see their total and monthly spending update instantly. Entries are saved on the device, can be swiped away to delete, and a preferences tab personalises the app's name and colour theme.",
     "category": "mobile",
-    "tech": ["Ionic React", "TypeScript", "Capacitor", "Vitest", "Cypress"],
+    "tech": [
+      "Ionic React",
+      "TypeScript",
+      "Capacitor",
+      "Vitest",
+      "Cypress"
+    ],
     "year": 2024,
     "featured": false,
     "cover": "/images/projects/expense-tracker.webp",
@@ -47,7 +66,13 @@
     "summary": "A film and TV discovery app with accounts, a personal watch list and an admin catalogue.",
     "description": "Users browse films and TV shows, open any title for its details, and save titles to their own watch list after signing up. Admins can add, edit and delete titles in the catalogue. Built with Vue 3, Pinia and Firebase Authentication and Firestore, with form validation, loading shimmers and page transitions.",
     "category": "web",
-    "tech": ["Vue 3", "Vue Router", "Pinia", "Firebase", "Tailwind CSS"],
+    "tech": [
+      "Vue 3",
+      "Vue Router",
+      "Pinia",
+      "Firebase",
+      "Tailwind CSS"
+    ],
     "year": 2026,
     "featured": true,
     "cover": "/images/projects/novawatch.webp",
@@ -61,12 +86,81 @@
     "summary": "A cinematic promotional site for a fictional mystery survival game.",
     "description": "A single-page promotional website for an original game concept, covering the story, characters, features, world map, gallery and a wishlist sign-up with a release countdown. It uses a dark, atmospheric visual style with original concept art, an interactive torchlight hero and a day-to-night world toggle.",
     "category": "web",
-    "tech": ["React", "TypeScript", "Tailwind CSS", "Vite"],
+    "tech": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vite"
+    ],
     "year": 2026,
     "featured": false,
     "cover": "/images/projects/lost-in-the-woods.webp",
     "coverAlt": "Lost in the Woods hero image of an explorer with a torch beside a misty forest lake",
     "repoUrl": "https://github.com/AntheaMuscat/lost-in-the-woods",
     "demoUrl": "https://antheamuscat.github.io/lost-in-the-woods/"
+  },
+  {
+    "id": "parkguide",
+    "title": "ParkGuide",
+    "summary": "A mobile app prototype for finding, paying for and managing parking spaces.",
+    "category": "ux",
+    "tech": [
+      "Figma",
+      "Prototyping",
+      "Mobile UI"
+    ],
+    "year": 2025,
+    "featured": false,
+    "description": "A high-fidelity Figma prototype for a parking app. Drivers search for a destination, choose their vehicle type and see nearby car parks with live free-space counts and hourly prices, then follow a map route and start a parking session. Each car park has a dashboard with free spots, peak hours, floor occupancy and alerts. The design also covers payment, free, pro and business account profiles and an admin dashboard, all in a dark theme with a single bright accent colour.",
+    "cover": "/images/projects/parkguide.webp",
+    "coverAlt": "Three ParkGuide screens: a map route to MCAST, a list of nearby car parks, and a car park dashboard with a peak-hours chart"
+  },
+  {
+    "id": "culinary-companion",
+    "title": "Culinary Companion",
+    "summary": "A community recipe app design for finding, saving and sharing recipes.",
+    "category": "ux",
+    "tech": [
+      "Figma",
+      "Prototyping",
+      "Mobile UI"
+    ],
+    "year": 2025,
+    "featured": false,
+    "description": "A Figma prototype for a community-based recipe app. Users browse recipes by meal, open a recipe for its timing, ingredients and method, follow the chefs who post them, and share their own creations in a community feed. The warm orange palette and large food photography keep the focus on the dishes, with a simple three-tab navigation bar.",
+    "cover": "/images/projects/culinary-companion.webp",
+    "coverAlt": "Three Culinary Companion screens: a French toast recipe, a home screen of desserts and a community feed"
+  },
+  {
+    "id": "style-savvy",
+    "title": "Style Savvy",
+    "summary": "A wardrobe organiser app design with photo uploads and outfit suggestions.",
+    "category": "ux",
+    "tech": [
+      "Figma",
+      "Prototyping",
+      "Mobile UI"
+    ],
+    "year": 2025,
+    "featured": false,
+    "description": "A Figma prototype for a wardrobe app. Users photograph their clothes, add details such as colour, category and season, and browse their wardrobe sorted into tops, trousers, skirts and dresses. An outfit suggestion screen picks a top and bottom, or a dress, for the current season.",
+    "cover": "/images/projects/style-savvy.webp",
+    "coverAlt": "Two Style Savvy screens: an Add Clothing Item form and a My Wardrobe grid of tops"
+  },
+  {
+    "id": "fresh-fusion",
+    "title": "Fresh Fusion",
+    "summary": "A website design concept for ordering fresh juices and smoothies.",
+    "category": "ux",
+    "tech": [
+      "Figma",
+      "Web design",
+      "Prototyping"
+    ],
+    "year": 2025,
+    "featured": false,
+    "description": "A desktop website design for a juice and smoothie bar. The home page features a bold hero that switches between drinks, followed by a full menu of smoothies, fresh juices and protein shakes with ingredients and prices, an About page describing the brand's values, a contact form and a shopping cart.",
+    "cover": "/images/projects/fresh-fusion.webp",
+    "coverAlt": "Fresh Fusion home page with the headline 'Freshly Squeezed Goodness Just for You!' and a strawberry sorbet drink"
   }
 ]
