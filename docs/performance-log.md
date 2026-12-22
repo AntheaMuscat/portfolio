@@ -77,4 +77,74 @@ If `ProjectTile` only re-renders when its props change, the tiles that stay on s
 
 ## Case study 2: Loading (images)
 
-To do.
+### Setup
+Production build (`npm run build` then `npm run preview`, http://localhost:4173), Home page, Lighthouse in DevTools: Navigation mode, Mobile, Performance category only, Lighthouse's default simulated throttling. DevTools CPU throttling off.
+
+### Baseline (before)
+
+| Run | Score | FCP (s) | LCP (s) | TBT (ms) | CLS | Speed Index (s) | "Improve image delivery" savings |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 50 | 0.8 | 12.5 | 1,290 | 0.007 | 3.2 | 1,705 KiB |
+| 2 | 57 | 0.8 | 12.1 | 720 | 0 | 2.4 | 1,724 KiB |
+| 3 | 57 | 0.8 | 12.1 | 720 | 0 | 2.7 | 1,645 KiB |
+| **Median** | **57** | **0.8** | **12.1** | **720** | **0** | **2.7** | **1,705 KiB** |
+
+### Findings from the baseline report (run 1)
+- **LCP element:** the FIRST Global robot photo (`img`, `src/assets/firstglobal2023robot.png`). LCP breakdown: time to first byte 10 ms, resource load delay 570 ms, resource load duration 150 ms, element render delay 270 ms.
+- **Improve image delivery:** the robot PNG is **1,603.4 KiB**, with estimated savings of 1,507.8 KiB. Lighthouse reports that a modern format (WebP/AVIF) or more compression would save about 1,428.7 KiB, and that the file is larger than needed (963×1115 for a displayed size of 665×884).
+- Smaller savings were also listed for the project covers `sugar-and-swirl.webp` (97.6 KiB, 1037×900 shown at 700×525) and `novawatch.webp` (73.6 KiB).
+- Total image bytes flagged: 1,968.2 KiB, with 1,705.3 KiB estimated savings.
+
+### Change
+- **Commit:** `f88d1fa` "convert FIRST Global robot photo to resized WebP to cut LCP image size".
+- The robot photo was converted from PNG to WebP (quality 80) with Squoosh and resized to 700 px wide (displayed at 665 px). File size: 1,641,913 bytes (PNG) → 67,894 bytes (WebP), about 96% smaller.
+- The imports in `FirstGlobalFeature.tsx` and `FirstGlobalSection.tsx` were updated to the `.webp` file, and the PNG was removed.
+
+### After
+
+| Run | Score | FCP (s) | LCP (s) | TBT (ms) | CLS | Speed Index (s) | "Improve image delivery" savings |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 70 | 1.1 | 5.3 | 370 | 0.007 | 3.5 | 198 KiB |
+| 2 | 82 | 0.8 | 3.8 | 330 | 0 | 2.5 | not recorded |
+| 3 | 76 | 0.8 | 4.6 | 340 | 0 | 2.2 | not recorded |
+| **Median** | **76** | **0.8** | **4.6** | **340** | **0** | **2.5** | 198 KiB (run 1 only) |
+
+### Findings from the after report (run 1)
+- The robot photo no longer appears under "Improve image delivery". Total flagged image bytes fell from 1,968.2 KiB to 364.8 KiB (197.5 KiB estimated savings), now made up of the project covers (for example `sugar-and-swirl.webp`, 97.6 KiB, 1037×900 shown at 700×525).
+- **The LCP element changed** from the robot `img` to the hero heading (`h1`, "<Hero name="Anthea" />"). LCP breakdown: time to first byte 10 ms, element render delay 1,130 ms. As a text element it has no resource load phase; the remaining time is render delay (fonts and JavaScript).
+- **Run 2:** the LCP element was the robot `img` again (now the WebP). LCP breakdown: time to first byte 10 ms, resource load delay 400 ms, resource load duration **20 ms** (150 ms in the baseline run 1), element render delay 30 ms. Because the image and the hero heading are now similar in "largest paint" terms, the LCP element varies between runs; in both cases the image download is no longer the bottleneck.
+- **Run 3:** the LCP element was the robot `img`. LCP breakdown: time to first byte 10 ms, resource load delay 380 ms, resource load duration 80 ms, element render delay 90 ms.
+
+### Result
+
+| Measure (median of 3 runs) | Before | After | Change |
+| --- | --- | --- | --- |
+| Performance score | 57 | 76 | +19 points |
+| Largest Contentful Paint | 12.1 s | 4.6 s | −7.5 s (about 62% faster) |
+| Total Blocking Time | 720 ms | 340 ms | −380 ms |
+| First Contentful Paint | 0.8 s | 0.8 s | no change |
+| Cumulative Layout Shift | 0 | 0 | no change |
+| Speed Index | 2.7 s | 2.5 s | −0.2 s |
+| Robot photo file size | 1,603.4 KiB (PNG) | 66.3 KiB (WebP) | about 96% smaller |
+
+Screenshots: `docs/performance/lighthouse-image-delivery.png` and `docs/performance/lighthouse-lcp.png` (baseline).
+
+### Problem
+The Home page's largest visible element was the FIRST Global robot photo, served as a 1.6 MB PNG at a larger resolution than it is displayed. Under Lighthouse's simulated mobile network, downloading and decoding it dominated the time to Largest Contentful Paint (12.1 s median).
+
+### Hypothesis
+Serving the photo in a modern format (WebP) at roughly its displayed width will cut its size by over 90%, which should reduce LCP substantially without changing how the page looks.
+
+### Reproduction steps
+1. Check out the commit (baseline: `dc06ba7`, the commit before the change; optimised: `f88d1fa` or later).
+2. Run `npm run build` then `npm run preview`, and open http://localhost:4173 in Dia (Chromium-based).
+3. Open DevTools → Lighthouse: Navigation mode, Mobile, Performance only. Click **Analyze page load**.
+4. Record Score, FCP, LCP, TBT, CLS and Speed Index; expand **LCP breakdown** and **Improve image delivery**.
+5. Repeat three times and take the median.
+
+### Evaluation and trade-offs
+- **Clear win on LCP:** the median LCP dropped from 12.1 s to 4.6 s and the score rose from 57 to 76. All three after runs (5.3 s, 3.8 s, 4.6 s) are well below every baseline run (12.1–12.5 s), so the improvement is larger than the run-to-run variation.
+- **Visual quality:** at WebP quality 80 and 700 px wide, the photo shows no visible difference at its displayed size of 665 px. On very high-density screens it may look slightly softer than the original; a `srcset` with a 2x version would address this at the cost of extra bytes.
+- **TBT also improved** (720 → 340 ms). This was not the target of the change; a likely contributor is that the browser no longer decodes a large PNG, but TBT also varied between runs (1,290 ms vs 720 ms in the baseline), so this is not claimed as a result of the change.
+- **What remains:** LCP is still above the 2.5 s "good" threshold. In the after runs most of the LCP time is *resource load delay* (380–400 ms in the breakdown) rather than download time (20–80 ms): the image is only requested after React has rendered the component. Lighthouse also still flags render-blocking requests, forced reflow and the project cover images (about 198 KiB of possible savings). Possible next steps are removing `loading="lazy"` from this above-the-fold image or adding `fetchpriority="high"`, and resizing the project covers.
+- **Decision:** the change was **retained**.
