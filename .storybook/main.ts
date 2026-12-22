@@ -9,4 +9,5 @@ export default defineMain({
     '@storybook/addon-docs',
   ],
   framework: '@storybook/react-vite',
+  staticDirs: ['../public'],
 })
