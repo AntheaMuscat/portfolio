@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
 import { Box, Link as MuiLink, Typography } from '@mui/material'
 import CodeBlock from '../../components/CodeBlock'
@@ -72,4 +73,4 @@ function ProjectTile({ project }: { project: Project }) {
   )
 }
 
-export default ProjectTile
+export default memo(ProjectTile)
