@@ -58,7 +58,7 @@ function AboutPage() {
       <Box sx={{ display: 'grid', gap: 6, gridTemplateColumns: { md: '3fr 2fr' }, alignItems: 'start', mb: 12 }}>
         <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5, maxWidth: 680 }}>
           <Typography sx={{ fontSize: 20, lineHeight: 1.7 }}>
-            I’m a Creative Computing student at MCAST in Malta, focused on front-end development. I build
+            I’m a junior software developer in Malta, and I study Creative Computing at MCAST alongside my job. I focus on front-end development and build
             accessible, well-tested web applications with React and TypeScript, and I care as much about how
             an interface looks and feels as about how it works.
           </Typography>
@@ -84,7 +84,10 @@ function AboutPage() {
             {'}'}
           </CodeBlock>
         ) : (
-          <Box component="dl" sx={{ ...card, m: 0, display: 'grid', gap: 2.5 }}>
+          <Box
+            component="dl"
+            sx={{ ...card, m: 0, display: 'grid', gap: 2.5 }}
+          >
             {facts.map((fact) => (
               <div key={fact.key}>
                 <Typography component="dt" sx={label}>

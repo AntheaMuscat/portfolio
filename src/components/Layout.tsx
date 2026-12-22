@@ -47,7 +47,8 @@ function Layout() {
       <Box
         ref={containerRef}
         onClick={handleClick}
-        sx={{ display: 'grid', position: 'relative', overflowX: 'clip' }}
+        // minmax(0, 1fr) stops wide content (like the hero's code lines) from stretching the panes past the screen
+        sx={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', position: 'relative', overflowX: 'clip' }}
       >
         <ThemeProvider theme={craftTheme}>
           <SitePane label="Craft view" inactive={mode === 'dark'} />
@@ -58,6 +59,7 @@ function Layout() {
             sx={{
               gridArea: '1 / 1',
               display: 'grid',
+              gridTemplateColumns: 'minmax(0, 1fr)',
               clipPath: `inset(0 ${100 - shown}% 0 0)`,
               transition: isDragging ? 'none' : `clip-path ${EASE}`,
             }}

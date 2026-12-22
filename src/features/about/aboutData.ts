@@ -4,7 +4,7 @@ export const facts = [
   { label: 'Based in', value: 'Malta', key: 'location' },
   { label: 'Studying', value: 'BSc (Hons) Creative Computing, MCAST (Year 3)', key: 'education' },
   { label: 'Focus', value: 'Front-end development and interface design', key: 'focus' },
-  { label: 'Open to', value: 'Internships and junior front-end roles', key: 'openTo' },
+  { label: 'Currently', value: 'Junior Software Developer', key: 'role' },
 ]
 
 // Kept short on purpose: the strongest skills from each area of study

@@ -39,6 +39,9 @@ function SitePane({ label, inactive }: SitePaneProps) {
       sx={{
         gridArea: '1 / 1',
         minHeight: '100vh',
+        // Each pane gets its own stacking layer, so things with a z-index (like MUI field labels)
+        // in the Craft pane can't show through on top of the Code pane
+        isolation: 'isolate',
         display: 'flex',
         flexDirection: 'column',
         bgcolor: 'background.default',

@@ -5,6 +5,7 @@ import { useIsCodeView } from '../../hooks/useIsCodeView'
 import { drawKeyframes, rise } from '../../styles/animations'
 import { syntax } from '../../styles/syntax'
 import { fonts } from '../../styles/theme'
+import HeroVisual from './HeroVisual'
 
 const stack = ['React', 'TypeScript', 'Redux Toolkit', 'React Router', 'Vitest', 'Storybook']
 
@@ -15,8 +16,16 @@ function HomeHero() {
     <Box
       component="section"
       aria-label="Introduction"
-      sx={{ minHeight: { md: 560 }, py: { xs: 6, md: 0 }, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 3.25 }}
+      sx={{
+        minHeight: { md: 600 },
+        py: { xs: 6, md: 6 },
+        display: 'grid',
+        gridTemplateColumns: { md: 'minmax(0, 1.25fr) minmax(0, 1fr)' },
+        alignItems: 'center',
+        gap: { xs: 6, md: 6 },
+      }}
     >
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: 3.25 }}>
       <Typography
         sx={{
           ...rise(0),
@@ -32,7 +41,7 @@ function HomeHero() {
       {isCode ? (
         <Typography
           variant="h1"
-          sx={{ ...rise(0.1), fontSize: 'clamp(44px, 7.4vw, 108px)', fontWeight: 800, lineHeight: 0.98, letterSpacing: '-0.07em' }}
+          sx={{ ...rise(0.1), fontSize: { xs: 'clamp(40px, 7.4vw, 108px)', md: 'clamp(40px, 4.6vw, 68px)' }, fontWeight: 800, lineHeight: 0.98, letterSpacing: '-0.07em' }}
         >
           &lt;<Token kind="tag">Hero</Token>
           <br />
@@ -41,7 +50,7 @@ function HomeHero() {
       ) : (
         <Typography
           variant="h1"
-          sx={{ ...rise(0.1), fontSize: 'clamp(48px, 8.5vw, 128px)', fontWeight: 350, lineHeight: 0.86, letterSpacing: '-0.045em' }}
+          sx={{ ...rise(0.1), fontSize: { xs: 'clamp(48px, 8.5vw, 128px)', md: 'clamp(56px, 7.2vw, 112px)' }, fontWeight: 350, lineHeight: 0.86, letterSpacing: '-0.045em' }}
         >
           Thoughtful{' '}
           <Box component="em" sx={{ position: 'relative', display: 'inline-block', fontWeight: 500 }}>
@@ -95,11 +104,14 @@ function HomeHero() {
         </Box>
       ) : (
         <Typography sx={{ ...rise(0.25), maxWidth: 520, fontSize: 19, lineHeight: 1.6 }} color="text.secondary">
-          Creative Computing student building accessible, well-tested web applications with React and
+          Junior software developer and Creative Computing student, building accessible, well-tested web applications with React and
           TypeScript. I bring a designer’s eye to engineering, from sketches and prototypes through to
           production code.
         </Typography>
       )}
+      </Box>
+
+      <HeroVisual />
     </Box>
   )
 }
