@@ -1,8 +1,10 @@
 import { ThemeProvider } from '@mui/material'
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { Provider } from 'react-redux'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
+import { makeStore } from '../app/store'
 import { createAppTheme } from '../styles/theme'
 import SitePane from './SitePane'
 
@@ -23,10 +25,13 @@ function renderSite(startAt = '/') {
     ],
     { initialEntries: [startAt] },
   )
+  // SitePane needs the Redux store for its Search button (it opens the command palette)
   render(
-    <ThemeProvider theme={createAppTheme('light')}>
-      <RouterProvider router={router} />
-    </ThemeProvider>,
+    <Provider store={makeStore()}>
+      <ThemeProvider theme={createAppTheme('light')}>
+        <RouterProvider router={router} />
+      </ThemeProvider>
+    </Provider>,
   )
   return router
 }

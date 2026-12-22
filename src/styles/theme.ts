@@ -69,6 +69,15 @@ export function createAppTheme(mode: ThemeMode) {
       MuiCssBaseline: {
         styleOverrides: {
           ':focus-visible': { outline: `2px solid ${colors.primary}`, outlineOffset: 3 },
+          // Page transitions (React Router's viewTransition): the old page fades up and out, the new one rises in.
+          // The whole page is animated as one snapshot, so the Code/Craft split stays intact during the transition
+          '@keyframes page-out': { to: { opacity: 0, transform: 'translateY(-10px)' } },
+          '@keyframes page-in': { from: { opacity: 0, transform: 'translateY(14px)' } },
+          '::view-transition-old(root)': { animation: '0.2s ease-in both page-out' },
+          '::view-transition-new(root)': { animation: '0.38s cubic-bezier(.2,.8,.2,1) 0.06s both page-in' },
+          '@media (prefers-reduced-motion: reduce)': {
+            '::view-transition-old(root), ::view-transition-new(root)': { animation: 'none' },
+          },
         },
       },
     },

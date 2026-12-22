@@ -5,6 +5,7 @@ import { selectSplit, selectThemeMode, setSplit, setTheme } from '../features/th
 import { createAppTheme } from '../styles/theme'
 import SitePane from './SitePane'
 import SplitControls from './SplitControls'
+import CommandPalette from '../features/palette/CommandPalette'
 
 // Created once, outside the component: they never change, so no memoisation needed
 const craftTheme = createAppTheme('light')
@@ -40,6 +41,9 @@ function Layout() {
 
   return (
     <>
+      {/* One palette for the whole site; it uses the active side's theme */}
+      <CommandPalette />
+
       <ThemeProvider theme={codeTheme}>
         <SplitControls value={shown} onPreview={setDragValue} onCommit={commit} />
       </ThemeProvider>

@@ -102,10 +102,10 @@ Feature folders keep related code together and make the app easier to extend: ad
 
 - **Unit tests** (Vitest): `validation.test.ts` checks the contact form validation rules on their own.
 - **Component tests** (Vitest + React Testing Library): `ContactForm.test.tsx` and `SitePane.test.tsx` render a component with a real Redux store and router (`src/test/renderWithProviders.tsx`) and interact with it the way a user would, using `user-event`.
-- **Integration tests**: `ProjectsPage.test.tsx` checks that the filter buttons, the Redux projects slice and the project tiles work together.
+- **Integration tests**: `ProjectsPage.test.tsx` checks that the filter buttons, the Redux projects slice and the project tiles work together, and `CommandPalette.test.tsx` checks that the keyboard shortcut, search, Redux and routing work together in the command palette.
 - **Storybook**: stories for `ArrowLink`, `PageHeader`, `ContactFormView`, `ProjectFilters` and `ProjectTile` cover both themes, prop variations, form states, keyboard focus and mobile/tablet viewports. The a11y addon checks each story.
 
-Run `npm run test:run` for the 17 Vitest tests, and `npm run storybook` to browse the stories.
+Run `npm run test:run` for the 21 Vitest tests, and `npm run storybook` to browse the stories.
 
 Debugging with browser DevTools, React DevTools and Redux DevTools is documented in [docs/debugging.md](docs/debugging.md).
 
@@ -122,13 +122,38 @@ The baseline version is tagged `v1.0-baseline`. Routes other than Home are lazy-
 
 ## Accessibility
 
-- Semantic landmarks (`header`, `nav`, `main`) and a logical heading order on every page.
+- Semantic landmarks (`header`, `nav`, `main`, `footer`) and a logical heading order on every page.
 - A skip link to the main content, and focus moves to the main content after each route change.
 - The current page link uses `aria-current="page"`; toggle buttons use `aria-pressed`.
 - Form fields have visible labels, invalid fields use `aria-invalid` with linked error messages, and the form status is announced through a live region.
 - Everything works with the keyboard, with visible focus styles.
 - Only the active Code or Craft view can be reached; the hidden one is made `inert`.
 - Linting with `eslint-plugin-jsx-a11y-x`, plus the Storybook a11y addon.
+
+### Colour contrast
+
+Every text and background pair in both themes was checked against WCAG 2.2 AA using the WCAG relative-luminance formula: 4.5:1 for normal text, and 3:1 for focus indicators and other non-text UI.
+
+| Theme | Pair | Ratio | Result |
+| --- | --- | --- | --- |
+| Craft | Text `#1D1A16` on background `#EDE7DC` | 14.08:1 | Pass |
+| Craft | Secondary text `#5E554A` on card `#E4DCCD` (lowest) | 5.36:1 | Pass |
+| Craft | Primary `#2F5D50` on card `#E4DCCD` (lowest) | 5.50:1 | Pass |
+| Craft | Button text `#EDE7DC` on primary `#2F5D50` | 6.09:1 | Pass |
+| Code | Text `#E6E3DD` on background `#0D1015` | 14.88:1 | Pass |
+| Code | Secondary text `#A3ABB7` on card `#151A22` (lowest) | 7.54:1 | Pass |
+| Code | Primary `#E2A13B` on card `#151A22` (lowest) | 7.81:1 | Pass |
+| Code | Button text `#0D1015` on primary `#E2A13B` | 8.52:1 | Pass |
+| Code | Syntax colours on card `#151A22` (lowest: comment `#7E8794`) | 4.81:1 | Pass |
+
+The audit found two failures, both fixed in commit `1f58b22`:
+
+| Issue | Before | After |
+| --- | --- | --- |
+| Focus outline on the Craft side (orange `#E2A13B` on cream) | 1.82:1 | 6.09:1 (now uses each theme's primary colour) |
+| Line numbers in the home page code window (comment colour at 60% opacity) | 2.55:1 | 4.81:1 (opacity removed) |
+
+Disabled form controls in the Craft theme use MUI's default disabled colour (2.62:1). WCAG exempts inactive controls from the contrast requirement.
 
 ## Security
 

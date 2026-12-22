@@ -1,6 +1,9 @@
 import { Suspense, useEffect, useId, useRef } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Box, Button, Container, Typography } from '@mui/material'
+import SearchIcon from '@mui/icons-material/Search'
+import { useAppDispatch } from '../app/hooks'
+import { paletteOpened } from '../features/theme/uiSlice'
 import { useIsCodeView } from '../hooks/useIsCodeView'
 import PageLoader from './PageLoader'
 
@@ -18,6 +21,7 @@ interface SitePaneProps {
 
 function SitePane({ label, inactive }: SitePaneProps) {
   const isCode = useIsCodeView()
+  const dispatch = useAppDispatch()
   const mainId = useId()
   const { pathname } = useLocation()
   const mainRef = useRef<HTMLDivElement>(null)
@@ -71,6 +75,7 @@ function SitePane({ label, inactive }: SitePaneProps) {
           variant="h6"
           component={NavLink}
           to="/"
+          viewTransition
           sx={{ color: 'text.primary', textDecoration: 'none', fontStyle: isCode ? 'normal' : 'italic' }}
         >
           {isCode ? '<App />' : 'Anthea'}
@@ -83,6 +88,7 @@ function SitePane({ label, inactive }: SitePaneProps) {
               component={NavLink}
               to={item.to}
               end={item.to === '/'}
+              viewTransition
               color="inherit"
               sx={{
                 '&.active': {
@@ -96,6 +102,15 @@ function SitePane({ label, inactive }: SitePaneProps) {
               {isCode ? item.codeLabel : item.label}
             </Button>
           ))}
+          <Button
+            color="inherit"
+            startIcon={<SearchIcon />}
+            aria-keyshortcuts="Control+K Meta+K"
+            onClick={() => dispatch(paletteOpened())}
+            sx={{ color: 'text.secondary' }}
+          >
+            {isCode ? '⌘K' : 'Search'}
+          </Button>
         </Box>
       </Container>
 
