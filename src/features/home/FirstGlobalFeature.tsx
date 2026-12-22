@@ -6,7 +6,7 @@ import { Prop, Token } from '../../components/Syntax'
 import { useIsCodeView } from '../../hooks/useIsCodeView'
 import { syntax } from '../../styles/syntax'
 import { fonts } from '../../styles/theme'
-import robotPhoto from '../../assets/firstglobal2023robot.png'
+import robotPhoto from '../../assets/firstglobal2023robot.webp'
 
 function FirstGlobalFeature() {
   const isCode = useIsCodeView()

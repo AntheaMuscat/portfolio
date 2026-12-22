@@ -1,6 +1,6 @@
 import { useId } from 'react'
 import { Box, Typography } from '@mui/material'
-import robotPhoto from '../../assets/firstglobal2023robot.png'
+import robotPhoto from '../../assets/firstglobal2023robot.webp'
 import CodeBlock from '../../components/CodeBlock'
 import SectionHeading from '../../components/SectionHeading'
 import { Prop, Token } from '../../components/Syntax'
