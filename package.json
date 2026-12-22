@@ -11,7 +11,9 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test": "vitest --project unit",
+    "test:run": "vitest run --project unit"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

@@ -10,6 +10,16 @@ export default defineConfig({
   plugins: [react()],
   test: {
     projects: [
+      // Unit and component tests (Vitest + React Testing Library) in a simulated browser (jsdom)
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          environment: 'jsdom',
+          include: ['src/**/*.test.{ts,tsx}'],
+          setupFiles: ['./src/test/setup.ts'],
+        },
+      },
       {
         extends: true,
         plugins: [
