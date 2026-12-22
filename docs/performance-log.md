@@ -127,7 +127,7 @@ Production build (`npm run build` then `npm run preview`, http://localhost:4173)
 | Speed Index | 2.7 s | 2.5 s | −0.2 s |
 | Robot photo file size | 1,603.4 KiB (PNG) | 66.3 KiB (WebP) | about 96% smaller |
 
-Screenshots: `docs/performance/lighthouse-image-delivery.png` and `docs/performance/lighthouse-lcp.png` (baseline).
+Screenshots in `docs/performance/`: `lighthouse-baseline.png` (baseline run 3 scores), `lighthouse-baseline-image-delivery.png` and `lighthouse-baseline-lcp.png` (baseline run 1), `lighthouse-after.png` (after run 3 scores) and `lighthouse-after-image-delivery.png` (after run 1).
 
 ### Problem
 The Home page's largest visible element was the FIRST Global robot photo, served as a 1.6 MB PNG at a larger resolution than it is displayed. Under Lighthouse's simulated mobile network, downloading and decoding it dominated the time to Largest Contentful Paint (12.1 s median).
