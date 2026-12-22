@@ -117,7 +117,7 @@ function CodeEditor() {
         {lines.map((line, index) => (
           // The lines never change order, so the index is a stable key here
           <Box key={index} sx={{ display: 'contents' }}>
-            <Box sx={{ px: 2, textAlign: 'right', color: syntax.comment, opacity: 0.6, userSelect: 'none' }}>
+            <Box sx={{ px: 2, textAlign: 'right', color: syntax.comment, userSelect: 'none' }}>
               {index + 1}
             </Box>
             <Box sx={{ pr: 2, whiteSpace: 'pre', color: syntax.plain, overflow: 'hidden', textOverflow: 'ellipsis' }}>

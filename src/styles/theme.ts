@@ -68,7 +68,7 @@ export function createAppTheme(mode: ThemeMode) {
       },
       MuiCssBaseline: {
         styleOverrides: {
-          ':focus-visible': { outline: '2px solid #E2A13B', outlineOffset: 3 },
+          ':focus-visible': { outline: `2px solid ${colors.primary}`, outlineOffset: 3 },
         },
       },
     },
