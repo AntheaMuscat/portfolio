@@ -49,8 +49,8 @@ function SplitControls({ value, onPreview, onCommit }: SplitControlsProps) {
       <Slider
         value={value}
         aria-label="Balance between code view and craft view"
-        onChange={(_, next) => onPreview(next as number)}
-        onChangeCommitted={(_, next) => onCommit(next as number)}
+        onChange={(_, next) => onPreview(next)}
+        onChangeCommitted={(_, next) => onCommit(next)}
         sx={{ width: 90 }}
       />
       <ThemeToggle />

@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- this file sets up the router; it is not a component file, so Fast Refresh does not apply */
 import { lazy } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import Layout from '../components/Layout'

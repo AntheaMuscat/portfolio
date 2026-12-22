@@ -27,6 +27,8 @@ function CodeBlock({ children, sx = [] }: CodeBlockProps) {
           overflow: 'hidden',
           whiteSpace: 'pre-wrap',
         },
+        // MUI's documented way to merge a caller's sx with the defaults. Array.isArray types it as any[]
+        // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
         ...(Array.isArray(sx) ? sx : [sx]),
       ]}
     >
